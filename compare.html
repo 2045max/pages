@@ -40,6 +40,14 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eee;pad
 <tr><td>Reddit</td><td>2.7 秒</td><td>7 条帖子，带点赞数和评论数</td><td>两个帖子轮流排第一</td><td>看大家在聊什么</td></tr>
 <tr><td>X（Twitter）</td><td>没测</td><td>只能查一个账号</td><td>不能按词搜</td><td>用处小</td></tr>
 </table>
+<h3>四、Google 免费工具对应的测试（"github trends"，全部用 API 跑，不是手动）</h3>
+<table><tr><th>工具</th><th>回答什么问题</th><th>怎么测的</th><th>结果</th></tr>
+<tr><td>Trends</td><td>这个词变热还是变冷？</td><td>SearchAPI google_trends，美国，过去 12 个月</td><td>2026 年 5–6 月最热（92 分），8 月后掉到 0–2 分</td></tr>
+<tr><td>Keyword Planner</td><td>每月多少人搜？</td><td>DataForSEO 搜索量接口（Google 广告数据）</td><td>平均每月 6600 次；2025-12 是 2400，2026-10 涨到 9900，2026-11 是 8100；广告单价 $16.05</td></tr>
+<tr><td>Search Console</td><td>我的网站排第几？</td><td>测不了</td><td>只有网站主人授权才能看</td></tr>
+<tr><td>PageSpeed</td><td>排在前面的网站打开快不快？</td><td>Google PageSpeed API</td><td>没测成：免费额度当天用完了（429）</td></tr>
+</table>
+<p><b>注意：</b>Trends 说秋天以后几乎没人搜，搜索量数据却说 10–11 月搜的人最多，两边对不上。Trends 显示的是相对热度，又只算美国，可能是抽样问题。判断时以搜索量为主，Trends 只看大方向。</p>
 <h3>结论</h3>
 <ul>
 <li>看谷歌排名：用 SerpApi，准但贵。想省钱就用 Serper。</li>
