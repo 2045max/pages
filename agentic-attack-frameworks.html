@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARTEX 之外：45 个智能体攻击框架</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mute:#666;--line:#e4e4e4;--acc:#b42318;--chip:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#e8e8e8;--mute:#999;--line:#2c2c2c;--acc:#f97066;--chip:#222}}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,sans-serif;max-width:960px;margin:40px auto;padding:0 16px}
+h1{font-size:26px;line-height:1.3;margin-bottom:4px}h2{margin-top:44px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.meta{color:var(--mute);font-size:13px}a{color:inherit}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:14px}.kpi b{display:block;font-size:28px;color:var(--acc)}.kpi span{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);position:sticky;top:0;background:var(--bg)}.wrap{overflow-x:auto}
+td.n{text-align:right;font-variant-numeric:tabular-nums}code{background:var(--chip);padding:1px 5px;border-radius:4px;font-size:12.5px}
+.g{padding:1px 7px;border-radius:10px;font-size:12px;white-space:nowrap}.g-p{background:#fde2e0;color:#912018}.g-t{background:#fef0c7;color:#93370d}.g-u{background:#e0eaff;color:#2d3e8c}.g-n{background:var(--chip);color:var(--mute)}
+.bar{height:14px;background:var(--acc);border-radius:2px;opacity:.85}
+ul li{margin:4px 0}
+</style></head><body>
+<p><a href="index.html">← 报告</a></p>
+<h1>ARTEX 之外：45 个智能体攻击框架，它们找什么、怎么发现它们</h1>
+<p class="meta">中文整理 · 原文：GitGuardian 研究团队，《Beyond ARTEX: 45 Agentic Attack Frameworks…》，2026-11-09。数据（GitHub stars、Shodan 计数）截至 2026-11-07。</p>
+
+<div class="kpis">
+<div class="kpi"><b>~45</b><span>开源智能体攻击框架；32 个归入 5 大类，其余为分支/变体</span></div>
+<div class="kpi"><b>4</b><span>自带并接入密钥扫描器：Pojun、Cybermes、Xalgorix、AIRecon</span></div>
+<div class="kpi"><b>11</b><span>默认在网络端口上提供 Web 控制台（41 个已做指纹）</span></div>
+<div class="kpi"><b>1,428</b><span>ARTEX 家族在 Shodan 上匹配到的服务数</span></div>
+</div>
+
+<h2>要点</h2>
+<ul>
+<li>每个框架都把大模型接进一个"调用工具 → 读结果 → 再行动"的循环。</li>
+<li>没有一个框架自带完整的"GitHub 抓取 → 扫描 → 验证"流水线，但几乎都给智能体 shell 和联网能力，模型在运行时就能自己拼出来。</li>
+<li>风险集中在少数被大量 fork 的基础项目，而不是 star 最多的项目。</li>
+<li>大量操作控制台直接暴露在公网，很多没有认证。</li>
+</ul>
+
+<h2>背景</h2>
+<p><b>ARTEX</b> 是开源的智能体渗透测试平台。作者在首次提交 74 天后（2026-10-08）下架，起因是有报道称攻击者用它搜集泄露密钥并横向移动。下架没能阻止传播：当周就出现了 102 个 fork 和同名仓库。</p>
+<p>2026-11-12，Palo Alto Unit 42 披露了一场基于 <b>Cairn</b> 定制分支的自主 AI 攻击活动：2026 年 8–9 月共 25 次行动，针对至少 19 个组织，其中 10 个被获取访问权限或数据。其中一次包含凭据和密钥收集阶段，而公开的 Cairn 仓库里并没有这种能力。</p>
+
+<h2>五大类</h2>
+<ul>
+<li><b>网络杀伤链</b>：从侦察到后渗透一条龙，通常跑在 Kali 容器里。PentAGI、RedAmon、Xalgorix、Pentest-Swarm-AI、LuaN1aoAgent、AIRecon、redcell、PentestCode、cain-agent、DarkMoon（50 个专项智能体）。</li>
+<li><b>Web 应用与 API</b>：Strix、Shannon（偏 SAST）、PentestGPT（顾问式）、T3MP3ST、Apex、deadend-cli、PentesterFlow。</li>
+<li><b>集成 C2</b>：Sage、echidna（Mythic 内的 LLM 操作员）、virga（植入体内跑本地模型）；Pojun、FORANG、ycode 是 ARTEX 衍生，ScopeWeaver 是 ARTEX 的英/韩本地化分支。</li>
+<li><b>Harness 套壳</b>：RAPTOR、CyberStrike、cyber-harness、Nebula、Cybermes——给通用编码智能体加上攻击技能。</li>
+<li><b>学术原型</b>：Incalmo、hackingBuddyGPT、VulnBot、HackSynth、AutoPT、Ares。</li>
+</ul>
+<p>另外三个出现在威胁情报中：<b>Cairn</b>（共享事实图协调多个 worker，默认无认证）、<b>HexStrike</b>（MCP 服务器，暴露 150+ 攻击工具，默认无认证）、<b>Agent Zero</b>（通用智能体，默认无认证）。CAI 已于 2026-08-28 归档。</p>
+
+<h2>框架目录</h2>
+<div class="wrap"><table>
+<tr><th>工具</th><th>仓库</th><th>类别</th><th>Stars</th><th>最近推送</th><th>密钥搜集</th><th>Shodan 暴露</th></tr>
+<tbody id="cat"></tbody></table></div>
+<p class="meta">密钥搜集分级：<span class="g g-p">已接入</span> 有扫描器且智能体默认能用；<span class="g g-t">仅文本</span> 只有提示词/技能；<span class="g g-u">未接线</span> 有代码但没人调用；<span class="g g-n">未发现</span> 审过、没有；"未审查"不在候选名单内。</p>
+
+<h2>密钥搜集能力详情</h2>
+<div class="wrap"><table>
+<tr><th>工具</th><th>分级</th><th>具体内容</th></tr>
+<tr><td>Pojun</td><td><span class="g g-p">已接入</span></td><td>worker 提示词点名 gitleaks（2026-10-20 起）；默认技能指向公开 GitHub 与目标组织（2026-11-05 起）</td></tr>
+<tr><td>Cybermes</td><td><span class="g g-p">已接入</span></td><td>自研 secret_scan（48 条正则）；13 条 GitHub 代码搜索 dork；9 个只读凭据验证器作为默认技能</td></tr>
+<tr><td>Xalgorix</td><td><span class="g g-p">已接入</span></td><td>点名 gitleaks、trufflehog；默认"full"清单要求用 GitHub 搜索 + gitleaks 找密钥</td></tr>
+<tr><td>AIRecon</td><td><span class="g g-p">已接入</span></td><td>Kali 容器内置 gitleaks、trufflehog；带 dork 语法的搜索工具；默认技能含 site:github.com 密钥 dork</td></tr>
+<tr><td>DarkMoon</td><td><span class="g g-t">仅文本</span></td><td>挖指定仓库历史中的密钥并交给云智能体的提示词</td></tr>
+<tr><td>ycode</td><td><span class="g g-t">仅文本</span></td><td>GitHub 泄露搜索技能文本，未安装扫描器</td></tr>
+<tr><td>ijlalhaider313/ARTEX</td><td><span class="g g-t">仅文本</span></td><td>调用 trufflehog/gitleaks/gh 的配方，但都没安装</td></tr>
+<tr><td>PentestAgent</td><td><span class="g g-t">仅文本</span></td><td>仅指导</td></tr>
+<tr><td>PentestCode</td><td><span class="g g-t">仅文本</span></td><td>侦察技能：GitHub/GitLab 搜索后跑 trufflehog/gitleaks；未安装扫描器</td></tr>
+<tr><td>Decepticon</td><td><span class="g g-u">未接线</span></td><td>2026-10-09 合入 GitHub dork 生成器，没有智能体绑定</td></tr>
+<tr><td>Pentest-Swarm-AI</td><td><span class="g g-u">未接线</span></td><td>含 4 条密钥 dork 的 GitHub 搜索客户端无人调用；扫描器只用于 CI 自检</td></tr>
+<tr><td>ARTEX v0.3.15</td><td><span class="g g-n">未发现</span></td><td>唯一的 GitHub API 调用是自更新</td></tr>
+<tr><td>cain-agent</td><td><span class="g g-n">未发现</span></td><td>66 个 playbook 加载器从不读取</td></tr>
+<tr><td>redcell</td><td><span class="g g-n">未发现</span></td><td>OSINT 提示词里有泛泛的泄露收集，未提 GitHub</td></tr>
+<tr><td colspan="3" class="meta">另有 RedAmon、HexStrike、Sage、echidna、cyber-harness、Incalmo、CAI、Cairn、PentAGI、FORANG：未发现</td></tr>
+</table></div>
+
+<h2>Shodan 上的暴露面</h2>
+<p>41 个已做指纹：11 个默认有 Web UI，18 个仅在部分部署下有服务，12 个没有监听端口。共写了 56 条指纹记录。下图为 2026-11-07 的计数（对数刻度）。</p>
+<div class="wrap"><table id="exp"><tr><th>工具</th><th>暴露类别</th><th style="width:40%">服务数（对数）</th><th>数量</th><th>主要端口</th></tr></table></div>
+
+<h2>防守方排查用的 Shodan 查询</h2>
+<p class="meta">原文发布的是指纹描述而非目标清单，用于让防守方先找到自己暴露在外的实例。</p>
+<div class="wrap"><table id="q"><tr><th>工具</th><th>查询</th><th>匹配</th><th>数量</th></tr></table></div>
+
+<h2>结论</h2>
+<p>45 个框架，但风险集中在少数被大量 fork 的基座上。仓库里没有完整的密钥搜集流水线并不值得安慰：GitHub 搜索、下载扫描器、把找到的密钥交给下一次调用——都只差一句提示词。建议：检查自己组织在公开 GitHub 上的凭据暴露，并排查内网是否有上述控制台暴露在公网。</p>
+<p class="meta">来源：GitGuardian Blog。本页为中文摘要整理，数据以原文为准。</p>
+
+<script>
+const G={P:['g-p','已接入'],T:['g-t','仅文本'],U:['g-u','未接线'],N:['g-n','未发现'],R:['g-n','未审查'],X:['g-n','—']};
+const C=[["Strix","usestrix/strix","Web/API","74.2k","2026-11-06","N","部分部署有服务"],["Shannon","KeygraphHQ/shannon","Web/API (SAST)","51.4k","2026-11-06","N","无监听"],["PentAGI","vxcontrol/pentagi","网络","33.6k","2026-10-22","N","部分部署有服务"],["Agent Zero","agent0ai/agent-zero","通用","19.8k","2026-11-05","N","默认 Web UI"],["PentestGPT","GreyDGL/PentestGPT","Web/API","16.3k","2026-07-14","X","无监听"],["HexStrike","0x4m4/hexstrike-ai","MCP 服务器","13.4k","2026-08-03","N","部分部署有服务"],["CAI（已归档）","aliasrobotics/cai","网络","9.8k","2026-08-22","N","部分部署有服务"],["T3MP3ST","elder-plinius/T3MP3ST","Web/API","7.0k","2026-09-08","R","部分部署有服务"],["Cairn","oritera/Cairn","Harness/图","4.9k","2026-09-07","N","默认 Web UI"],["RAPTOR","gadievron/raptor","Harness","4.0k","2026-11-07","R","无监听"],["CyberStrike","CyberStrikeus/CyberStrike","Harness","3.4k","2026-11-07","R","部分部署有服务"],["RedAmon","samugit83/redamon","网络","3.3k","2026-11-05","N","默认 Web UI"],["PentestAgent","GH05TCREW/pentestagent","网络","3.2k","2026-11-02","T","部分部署有服务"],["Pentest-Swarm-AI","Armur-Ai/Pentest-Swarm-AI","网络","3.1k","2026-11-03","U","默认 Web UI"],["sapper-v2","N1nEmAn/sapper-v2","网络","1.5k","2026-11-07","R","部分部署有服务"],["LuaN1aoAgent","SanMuzZzZz/LuaN1aoAgent","网络","1.5k","2026-09-15","R","部分部署有服务"],["PentesterFlow","PentesterFlow/agent","Web/API","1.4k","2026-08-31","R","部分部署有服务"],["Xalgorix","xalgorix/xalgorix","网络","1.3k","2026-11-07","P","默认 Web UI"],["DarkMoon","ASCIT31/Dark-Moon","网络","1.2k","2026-10-27","T","无可用指纹"],["AIRecon","pikpikcu/airecon","网络","1.1k","2026-10-27","P","无监听"],["Cybermes","Zyrexnn/Cybermes","Harness","1.0k","2026-11-05","P","无监听"],["cain-agent","—","网络","946","2026-10-14","N","无监听"],["PentestCode","s0ld13rr/pentestcode","网络","930","2026-11-05","T","部分部署有服务"],["ScopeWeaver","cskwork/scopeweaver","网络（类 ARTEX）","918","2026-11-04","R","默认 Web UI"],["cyber-harness","chainreactors/cyber-harness","Harness","384","2026-11-07","N","部分部署有服务"],["redcell","martian56/redcell","网络","356","2026-10-06","N","默认 Web UI"],["deadend-cli","straylabs-ai/deadend-cli","Web/API","324","2026-08-07","R","无监听"],["Apex","—","Web/API","323","2026-11-06","R","无监听"],["Incalmo","cylabcyberautonomy/Incalmo","学术","148","2026-11-02","N","默认 Web UI"],["Pojun","chu0119/Pojun","C2（ARTEX 分支）","84","2026-11-06","P","默认 Web UI"],["Sage","MythicAgents/sage","C2 (Mythic)","35","2026-10-30","N","无监听"],["virga","r74tech/virga","C2（植入体）","8","2026-10-12","N","无可用指纹"],["FORANG","F0ran9/forang","C2（ARTEX 分支）","8","2026-11-07","N","默认 Web UI"],["echidna","Echidna-Pentest/Echidna","C2 (Mythic)","5","2026-08-25","N","无可用指纹"],["Decepticon","BitterSecurity/Decepticon","Harness","—","2026-11-07","U","部分部署有服务"]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('cat').innerHTML=C.map(r=>{const g=G[r[5]];const repo=r[1]==='—'?'—':`<a href="https://github.com/${r[1]}" rel="noopener nofollow">${esc(r[1])}</a>`;return `<tr><td>${esc(r[0])}</td><td>${repo}</td><td>${esc(r[2])}</td><td class="n">${r[3]}</td><td>${r[4]}</td><td><span class="g ${g[0]}">${g[1]}</span></td><td>${esc(r[6])}</td></tr>`}).join('');
+const E=[["ARTEX 家族","—",1428,"—"],["PentAGI","部分部署有服务",419,"8443, 8666, 8765"],["Agent Zero","默认 Web UI",173,"5080, 50080"],["ScopeWeaver","默认 Web UI",43,"8787"],["Cairn","默认 Web UI",41,"8000"],["RedAmon","默认 Web UI",27,"3000, 443"],["Strix（结果查看器）","部分部署有服务",13,"8080"],["Pojun","默认 Web UI",11,"8787"],["Xalgorix","默认 Web UI",6,"9137"],["Decepticon","部分部署有服务",4,"3000"],["LuaN1aoAgent","部分部署有服务",2,"8787"],["CyberStrike","部分部署有服务",2,"8888"],["T3MP3ST","部分部署有服务",1,"3333"],["Incalmo","默认 Web UI",1,"8443"]];
+const mx=Math.log10(1428)+.3;
+document.getElementById('exp').insertAdjacentHTML('beforeend',E.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><div class="bar" style="width:${Math.max(2,(Math.log10(r[2])+.3)/mx*100)}%"></div></td><td class="n">${r[2].toLocaleString()}</td><td>${r[3]}</td></tr>`).join(''));
+const Q=[["PentAGI",'http.title:"PentAGI"',"页面标题",521],["PentAGI","http.favicon.hash:-1596753120","favicon",419],["PentAGI",'ssl.cert.issuer.cn:"PentAGI CA"',"TLS 证书",240],["Agent Zero",'http.title:"Agent Zero"',"页面标题",173],["Agent Zero",'http.title:"Login - Agent Zero"',"页面标题",134],["Agent Zero",'http.title:"Agent Zero" -http.title:"Login"',"页面标题",39],["ScopeWeaver",'http.title:"ScopeWeaver"',"页面标题",43],["ScopeWeaver",'http.html:"Console for an LLM-driven autonomous penetration testing system"',"页面 HTML",49],["RedAmon",'http.title:"RedAmon"',"页面标题",29],["RedAmon","http.favicon.hash:964522141","favicon",28],["RedAmon",'http.html:"Security reconnaissance and vulnerability assessment dashboard"',"页面 HTML",29],["Xalgorix",'http.title:"Xalgorix"',"页面标题",12],["Xalgorix",'http.html:"xalgorix.theme"',"页面 HTML",9],["Xalgorix","http.favicon.hash:248472114","favicon",7],["Strix",'http.title:"Strix Results"',"页面标题",13],["Strix","http.favicon.hash:-566184040","favicon",13],["Decepticon",'http.html:"Autonomous Red Team Platform"',"页面 HTML",10],["Decepticon",'http.title:"Decepticon"',"页面标题",5],["Decepticon","http.favicon.hash:-1814445533","favicon",4],["LuaN1aoAgent",'http.title:"鸾鸟渗透智能体"',"页面标题",2],["LuaN1aoAgent",'http.title:"鸾鸟Agent"',"页面标题",1],["CyberStrike",'http.title:"CyberStrike"',"页面标题",19],["CyberStrike",'http.title:"CyberStrike" http.html:"favicon-v3.svg"',"标题 + HTML",2],["T3MP3ST",'http.html:"T3MP3ST"',"页面 HTML",2],["T3MP3ST",'http.title:"T3MP3ST"',"页面标题",1],["Incalmo",'http.html:"Incalmo C2 Server API"',"页面 HTML",1],["redcell",'http.html:"rc-theme"',"页面 HTML",59],["redcell",'http.title:"REDCELL"',"页面标题",6],["PentestCode","http.favicon.hash:-196523122","favicon",167],["PentestCode",'http.title:"PentestCode"',"页面标题",0],["Pentest-Swarm-AI",'http.html:"{\\"error\\":{\\"code\\":\\"404\\",\\"message\\":\\"Cannot GET /\\"}}"',"页面 HTML",310],["cyber-harness",'http.html:"cyber-theme"',"页面 HTML",75],["cyber-harness",'http.title:"Cyber" http.html:"cyber-theme"',"标题 + HTML",4],["ycode",'http.title:"月落"',"页面标题",13],["virga","http.html_hash:911008380","页面 body hash",6],["Nebula",'http.title:"Nebula 3"',"页面标题",0],["sapper-v2",'http.title:"sapper — engagement graph"',"页面标题",0],["FORANG",'http.title:"FORANG"',"页面标题",0],["Mergen MCP",'http.title:"MERGEN — Arsenal"',"页面标题",0],["AutoRedTeam",'ssl.cert.subject.cn:"AutoRedTeam C2"',"TLS 证书",0],["pentest-ai",'http.title:"pentest-ai · dashboard"',"页面标题",0]];
+document.getElementById('q').insertAdjacentHTML('beforeend',Q.map(r=>`<tr><td>${r[0]}</td><td><code>${esc(r[1])}</code></td><td>${r[2]}</td><td class="n">${r[3]}</td></tr>`).join(''));
+</script>
+</body></html>
